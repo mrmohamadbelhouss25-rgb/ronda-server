@@ -1,0 +1,20 @@
+{
+  "name": "ronda-server",
+  "version": "1.0.0",
+  "description": "Ronda Online private Colyseus server (1v1)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-logic.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "colyseus": "0.17.11"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
