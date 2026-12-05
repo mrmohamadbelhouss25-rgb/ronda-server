@@ -104,6 +104,16 @@ class RondaRoom extends Room {
     this.onMessage("play", (client, msg) => this.handlePlay(client, msg));
     this.onMessage("announce", (client, msg) => this.handleAnnounce(client, msg));
     this.onMessage("rematch", (client) => this.handleRematch(client));
+    this.onMessage("chat", (client, msg) => {
+      const seat = this.seatOf(client);
+      if (seat === -1) return;
+      const text = String((msg && msg.text) || "").replace(/[<>&"'`]/g, "").trim().slice(0, 80);
+      if (!text) return;
+      const now = Date.now();
+      if (client._lastChat && now - client._lastChat < 800) return;
+      client._lastChat = now;
+      this.broadcast("chat", { seat, text });
+    });
   }
 
   seatOf(client) { return this.seats.findIndex((s) => s && s.sessionId === client.sessionId); }
